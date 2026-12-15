@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Whistleblowing System Inspektorat Kota Padang</title>
+    <meta name="description" content="Portal Whistleblowing System resmi Inspektorat Daerah Kota Padang. Laporkan dugaan pelanggaran secara aman, rahasia, dan terlindungi.">
+    <meta name="theme-color" content="#111111">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WBS Padang">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta property="og:title" content="Whistleblowing System Inspektorat Kota Padang">
+    <meta property="og:description" content="Laporkan dugaan korupsi, pungli, gratifikasi, dan pelanggaran integritas di lingkungan Pemerintah Kota Padang.">
+    <meta property="og:type" content="website">
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+    <!-- HEADER & PILL NAVIGATION (Desktop & Tablet) -->
+    <header class="app-header" id="app-header">
+        <div class="header-container">
+            <a href="#home" class="logo-area" data-nav="home">
+                <img class="header-logo" src="/logo_padang.svg" alt="Logo Pemerintah Kota Padang" width="36" height="36">
+                <div class="logo-text">
+                    <span class="logo-title">WBS.</span>
+                    <span class="logo-subtitle">Inspektorat Kota Padang</span>
+                </div>
+            </a>
+
+            <nav class="nav-pill" id="main-nav-pill" aria-label="Navigasi Utama">
+                <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
+                <a href="#home" class="nav-item active" id="nav-home" data-nav="home">Beranda</a>
+                <a href="#guide" class="nav-item" id="nav-guide" data-nav="guide">Cara Melapor</a>
+                <a href="#trust-faq" class="nav-item" id="nav-trust" data-scroll="trust-faq">Jaminan &amp; Alur</a>
+                <a href="#stats" class="nav-item" id="nav-stats" data-nav="stats">Statistik</a>
+                <a href="#report" class="nav-item" id="nav-report" data-nav="report">Buat Aduan</a>
+                <a href="#track" class="nav-item" id="nav-track" data-nav="track">Lacak Laporan</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="pwa-install-btn" class="btn btn-outline btn-sm hidden">Pasang Aplikasi</button>
+                <button type="button" class="btn btn-dark-pill" id="nav-admin">
+                    <span>Admin Area</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PWA INSTALL BANNER (Mobile / Installable browsers) -->
+    <div id="pwa-install-banner" class="pwa-banner hidden" role="region" aria-label="Pasang Aplikasi WBS">
+        <div class="pwa-banner-content">
+            <img src="/icons/icon-192.png" alt="" width="36" height="36" class="pwa-banner-icon">
+            <div>
+                <strong>Pasang WBS Padang di Perangkat Anda</strong>
+                <span>Akses cepat pengaduan dan pelacakan laporan seperti aplikasi native.</span>
+            </div>
+        </div>
+        <div class="pwa-banner-actions">
+            <button type="button" id="pwa-banner-dismiss" class="btn btn-ghost btn-sm">Nanti</button>
+            <button type="button" id="pwa-banner-install" class="btn btn-dark btn-sm">Pasang</button>
+        </div>
+    </div>
+
+    <main class="app-main" id="main-content">
+
+        <!-- 1. LANDING PAGE SECTION -->
+        <section id="section-home" class="app-section active-section">
+
+            <!-- EDITORIAL HERO (Mindly Visual Composition, No Face Photo) -->
+            <div class="editorial-hero">
+                <div class="hero-stage">
+
+                    <div class="hero-copy">
+                        <h1 class="hero-editorial-title">
+                            <span class="whistle-highlight">Whistleblowing</span><br>
+                            <span class="title-italic">Inspektorat Kota Padang</span>
+                        </h1>
+                        <p class="hero-editorial-desc">
+                            Punya informasi soal penyimpangan, pungli, atau pelanggaran? Sampaikan dengan tenang. Identitas Anda kami jaga sepenuhnya.
+                        </p>
+                        <div class="hero-cta-group">
+                            <button type="button" class="btn btn-dark btn-lg" data-nav="report">
+                                Buat Laporan Baru
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                            <button type="button" class="btn btn-white-outline btn-lg" data-nav="track">
+                                <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                Lacak Laporan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MINDLY STAGE: Tilted Glass Cards + 360° 3D Orbit -->
+                    <div class="mindly-stage">
+
+                        <!-- Left Tilted Floating Card (-3deg) -->
+                        <article class="floating-glass-card float-left">
+                            <div class="float-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                            <h3>Apakah kerahasiaan pelapor dirahasiakan?</h3>
+                            <p>Ya. Nama dan data diri Anda kami kunci rapat dan tidak akan pernah muncul di halaman publik.</p>
+                        </article>
+
+                        <!-- Right Tilted Floating Card (+3deg) -->
+                        <article class="floating-glass-card float-right">
+                            <div class="float-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Bagaimana tahu laporan saya diproses?</h3>
+                            <p>Anda mendapat kode unik untuk melihat perkembangan laporan dari awal sampai selesai.</p>
+                        </article>
+
+                        <!-- 3D Orbit Stage (Clean Empty Center) -->
+                        <div class="orbit-scene" id="orbit-scene">
+
+                            <div class="orbit-ring" id="orbit-ring" aria-label="Kartu jaminan kepercayaan WBS">
+                                <article class="orbit-card" data-orbit-index="0">
+                                    <span class="orbit-chip orbit-chip-green">Anonim</span>
+                                    <h4>Bisa tanpa nama</h4>
+                                    <p>Laporkan pelanggaran tanpa mengisi nama, NIK, atau nomor HP.</p>
+                                </article>
+                                <article class="orbit-card" data-orbit-index="1">
+                                    <span class="orbit-chip orbit-chip-purple">Privasi</span>
+                                    <h4>Data diri terkunci</h4>
+                                    <p>Bila Anda mengisi identitas, datanya kami kunci dan jaga ketat.</p>
+                                </article>
+                                <article class="orbit-card" data-orbit-index="2">
+                                    <span class="orbit-chip orbit-chip-amber">Bukti Aman</span>
+                                    <h4>Lampiran terjaga</h4>
+                                    <p>Foto dan dokumen bukti disimpan terpisah dari akses umum.</p>
+                                </article>
+                                <article class="orbit-card" data-orbit-index="3">
+                                    <span class="orbit-chip orbit-chip-blue">Lacak 24/7</span>
+                                    <h4>Kode rahasia</h4>
+                                    <p>Pantau setiap tahap pemeriksaan kapan saja lewat kode unik.</p>
+                                </article>
+                                <article class="orbit-card" data-orbit-index="4">
+                                    <span class="orbit-chip orbit-chip-neutral">Komunikasi</span>
+                                    <h4>Tanya jawab aman</h4>
+                                    <p>Berdiskusi langsung dengan tim pemeriksa tanpa buka identitas.</p>
+                                </article>
+                                <article class="orbit-card" data-orbit-index="5">
+                                    <span class="orbit-chip orbit-chip-dark">Terukur</span>
+                                    <h4>Diproses resmi</h4>
+                                    <p>Ditelaah sesuai batas waktu penanganan Inspektorat Padang.</p>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRUST & TRANSPARENCY Q&A CARDS (Human-friendly Indonesian) -->
+            <section class="trust-faq-section" id="trust-faq">
+                <div class="section-head-split">
+                    <div>
+                        <span class="section-tag">Jaminan Kepercayaan Pelapor</span>
+                        <h2 class="section-heading">Mengapa Anda Aman Memberikan Informasi Sebenarnya?</h2>
+                    </div>
+                    <p class="section-lead">
+                        Ceritakan fakta apa adanya agar tim Inspektorat bisa memeriksa laporan secara objektif. Begini cara kami melindungi Anda.
+                    </p>
+                </div>
+
+                <div class="trust-qa-grid">
+                    <article class="qa-card">
+                        <span class="qa-num">01</span>
+                        <h3>Apakah identitas saya aman jika saya memilih mencantumkan nama?</h3>
+                        <p>Aman. Nama, NIK, email, dan nomor telepon Anda kami kunci di server sebelum disimpan. Di halaman pelacakan publik, identitas tidak pernah dimunculkan sehingga orang luar tidak bisa mengetahuinya.</p>
+                    </article>
+
+                    <article class="qa-card">
+                        <span class="qa-num">02</span>
+                        <h3>Apakah laporan tanpa nama (anonim) tetap ditanggapi?</h3>
+                        <p>Tentu. Yang menentukan apakah laporan diproses adalah kejelasan cerita kejadian dan bukti pendukungnya, bukan apakah Anda menulis nama atau tidak.</p>
+                    </article>
+
+                    <article class="qa-card">
+                        <span class="qa-num">03</span>
+                        <h3>Bagaimana tim pemeriksa meminta tambahan info kalau saya anonim?</h3>
+                        <p>Lewat menu Lacak Laporan memakai kode unik yang Anda terima. Di sana ada kolom pesan aman untuk saling balas dengan tim Inspektorat tanpa perlu akun atau nomor HP.</p>
+                    </article>
+
+                    <article class="qa-card">
+                        <span class="qa-num">04</span>
+                        <h3>Informasi apa yang sebaiknya saya tulis agar cepat ditangani?</h3>
+                        <p>Tuliskan kejadian dengan jelas: siapa atau instansi mana yang terlibat, kapan dan di mana kejadiannya, apa yang terjadi, serta lampirkan foto, dokumen PDF, atau bukti pendukung bila ada.</p>
+                    </article>
+
+                    <article class="qa-card">
+                        <span class="qa-num">05</span>
+                        <h3>Apakah foto dari HP saya bisa melacak lokasi saya?</h3>
+                        <p>Tidak. Saat Anda mengunggah foto JPG atau PNG, sistem otomatis menghapus informasi lokasi dan perangkat di dalam file foto sebelum menyimpannya.</p>
+                    </article>
+
+                    <article class="qa-card">
+                        <span class="qa-num">06</span>
+                        <h3>Berapa lama laporan saya akan diperiksa?</h3>
+                        <p>Pemeriksaan awal dilakukan maksimal 1 hari kerja setelah masuk, penelaahan hingga 6 hari kerja, dan tindak lanjut investigasi paling lama 14 hari kerja.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- WORKFLOW SECTION -->
+            <section class="workflow-section">
+                <div class="section-head-center">
+                    <span class="section-tag">Alur Penanganan</span>
+                    <h2 class="section-heading">Empat Tahapan Laporan Hingga Tuntas</h2>
+                </div>
+
+                <div class="workflow-grid">
+                    <div class="workflow-card">
+                        <div class="step-num">01</div>
+                        <h3>Kirim Aduan</h3>
+                        <p>Isi rincian pelanggaran secara anonim atau bernama serta lampirkan bukti pendukung hingga 5 MB.</p>
+                    </div>
+                    <div class="workflow-card">
+                        <div class="step-num">02</div>
+                        <h3>Terima Token Rahasia</h3>
+                        <p>Sistem menerbitkan kode unik secara kriptografis. Simpan token ini untuk memantau laporan kapan saja.</p>
+                    </div>
+                    <div class="workflow-card">
+                        <div class="step-num">03</div>
+                        <h3>Verifikasi &amp; Telaah</h3>
+                        <p>Tim Inspektorat memeriksa kelayakan bukti dan dapat meminta klarifikasi melalui halaman Lacak.</p>
+                    </div>
+                    <div class="workflow-card">
+                        <div class="step-num">04</div>
+                        <h3>Investigasi &amp; Selesai</h3>
+                        <p>Laporan yang memenuhi unsur ditindaklanjuti sesuai ketentuan disiplin atau hukum yang berlaku.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIOLATION CATEGORIES -->
+            <section class="violations-section">
+                <div class="section-head-split">
+                    <div>
+                        <span class="section-tag">Ruang Lingkup Pengaduan</span>
+                        <h2 class="section-heading">Jenis Pelanggaran yang Dapat Dilaporkan</h2>
+                    </div>
+                    <button type="button" class="btn btn-dark" data-nav="report">Sampaikan Laporan Sekarang</button>
+                </div>
+
+                <div class="violations-grid">
+                    <div class="violation-card">
+                        <h3>Tindakan Korupsi</h3>
+                        <p>Penyalahgunaan wewenang atau keuangan daerah yang menimbulkan kerugian negara atau daerah.</p>
+                    </div>
+                    <div class="violation-card">
+                        <h3>Pungutan Liar (Pungli)</h3>
+                        <p>Permintaan biaya di luar ketentuan resmi pada pelayanan publik, perizinan, maupun administrasi.</p>
+                    </div>
+                    <div class="violation-card">
+                        <h3>Gratifikasi &amp; Suap</h3>
+                        <p>Penerimaan hadiah, uang, atau fasilitas oleh ASN yang berhubungan dengan jabatan dan kewenangannya.</p>
+                    </div>
+                    <div class="violation-card">
+                        <h3>Benturan Kepentingan &amp; Etik</h3>
+                        <p>Pengambilan keputusan yang dipengaruhi kepentingan pribadi, golongan, atau pelanggaran disiplin ASN.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- 1A. VIDEO TUTORIAL SECTION (Cara Melapor dalam Frame Smartphone 9:16) -->
+        <section id="section-guide" class="app-section">
+            <div class="guide-page-wrapper">
+                <div class="form-header text-center">
+                    <span class="section-tag">Panduan Visual Masyarakat</span>
+                    <h2>Cara Melapor di Portal WBS</h2>
+                    <p>Tonton langkah lengkap mulai dari memilih mode anonim, mengisi kronologi, menyimpan nomor tiket, hingga memantau status penanganan.</p>
+                </div>
+
+                <div class="guide-showcase">
+                    <div class="phone-frame" aria-label="Pemutar Video Panduan WBS dalam bingkai ponsel">
+                        <div class="phone-notch" aria-hidden="true">
+                            <span class="phone-speaker"></span>
+                            <span class="phone-camera"></span>
+                        </div>
+                        <div class="phone-screen">
+                            <video id="tutorial-video" class="guide-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback playsinline preload="metadata">
+                                <source src="/media/tutorial-cara-melapor.mp4" type="video/mp4">
+                                Peramban Anda tidak mendukung pemutaran video.
+                            </video>
+                        </div>
+                    </div>
+
+                    <div class="guide-steps-panel">
+                        <h3>Ringkasan Alur di Video</h3>
+                        <p class="guide-panel-sub">Seluruh proses dapat diselesaikan langsung melalui peramban atau aplikasi PWA di ponsel tanpa perlu membuat akun.</p>
+
+                        <ol class="guide-step-list">
+                            <li>
+                                <strong>Pilih Mode Privasi (Anonim Default)</strong>
+                                <span>Biarkan sakelar anonim aktif bila tidak ingin mencantumkan data diri, atau matikan jika bersedia dihubungi melalui data terenkripsi.</span>
+                            </li>
+                            <li>
+                                <strong>Lengkapi Fakta &amp; Bukti Pendukung</strong>
+                                <span>Tulis jenis pelanggaran, lokasi OPD, kronologi kejadian, serta lampiran foto/PDF/rekaman hingga 5 MB.</span>
+                            </li>
+                            <li>
+                                <strong>Simpan Nomor Tiket Unik</strong>
+                                <span>Salin kode tiket untuk memantau 4 tahap penanganan dan berdiskusi aman dua arah bersama tim pemeriksa Inspektorat.</span>
+                            </li>
+                        </ol>
+
+                        <div class="guide-cta-actions">
+                            <button type="button" class="btn btn-dark btn-lg" data-nav="report">
+                                Buat Laporan Sekarang
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                            <button type="button" class="btn btn-white-outline btn-lg" data-nav="track">Lacak Laporan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1B. DEDICATED PUBLIC STATISTICS SECTION (Separated from Landing Page) -->
+        <section id="section-stats" class="app-section">
+            <div class="stats-page-wrapper">
+                <div class="form-header text-center">
+                    <span class="section-tag">Transparansi Publik</span>
+                    <h2>Statistik Pengaduan Langsung</h2>
+                    <p>Rekapitulasi jumlah laporan yang diterima dan ditangani oleh Inspektorat Daerah Kota Padang secara real-time.</p>
+                </div>
+
+                <div class="stats-cards-stage" aria-live="polite">
+                    <article class="stats-float-card stats-card-1">
+                        <span class="orbit-chip orbit-chip-dark">Total Masuk</span>
+                        <div class="stats-card-num" id="stat-total">0</div>
+                        <h3>Total Laporan</h3>
+                        <p>Seluruh aduan yang masuk dan tercatat resmi di sistem WBS.</p>
+                    </article>
+
+                    <article class="stats-float-card stats-card-2">
+                        <span class="orbit-chip orbit-chip-dark">Verifikasi</span>
+                        <div class="stats-card-num" id="stat-pending">0</div>
+                        <h3>Menunggu &amp; Diverifikasi</h3>
+                        <p>Laporan baru dan yang sedang ditelaah kelengkapan buktinya.</p>
+                    </article>
+
+                    <article class="stats-float-card stats-card-3">
+                        <span class="orbit-chip orbit-chip-dark">Investigasi</span>
+                        <div class="stats-card-num" id="stat-process">0</div>
+                        <h3>Sedang Ditindaklanjuti</h3>
+                        <p>Sedang diperiksa langsung oleh tim pemeriksa Inspektorat.</p>
+                    </article>
+
+                    <article class="stats-float-card stats-card-4">
+                        <span class="orbit-chip orbit-chip-dark">Tuntas</span>
+                        <div class="stats-card-num" id="stat-resolved">0</div>
+                        <h3>Selesai Ditutup</h3>
+                        <p>Pemeriksaan telah disimpulkan dan ditutup dengan berita acara.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. REPORT FORM SECTION -->
+        <section id="section-report" class="app-section">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <span class="section-tag">Formulir Resmi WBS</span>
+                    <h2>Sampaikan Laporan Dugaan Pelanggaran</h2>
+                    <p>Isi fakta kejadian secara objektif dan akurat. Seluruh transmisi dan penyimpanan identitas dilindungi enkripsi.</p>
+                </div>
+
+                <form id="wbs-report-form">
+                    <div class="toggle-card">
+                        <div class="toggle-info">
+                            <span class="toggle-label-text">Laporkan Secara Anonim</span>
+                            <span class="toggle-desc-text">Aktif secara bawaan untuk menyembunyikan nama, NIK, dan kontak Anda sepenuhnya.</span>
+                        </div>
+                        <label class="switch" aria-label="Aktifkan pelaporan anonim">
+                            <input type="checkbox" id="toggle-anonim" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div id="identity-fields-container" class="identity-section hidden">
+                        <h3 class="section-subheading">Data Diri Pelapor (Dienkripsi AES-256-GCM)</h3>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="pelapor-nama">Nama Lengkap <span class="required-star">*</span></label>
+                                <input type="text" id="pelapor-nama" placeholder="Nama lengkap sesuai KTP" autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="pelapor-nik">Nomor Induk Kependudukan (NIK) <span class="required-star">*</span></label>
+                                <input type="text" id="pelapor-nik" placeholder="16 digit NIK" maxlength="16" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="pelapor-email">Alamat Email <span class="required-star">*</span></label>
+                                <input type="email" id="pelapor-email" placeholder="nama@domain.com" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="pelapor-hp">Nomor Handphone / WhatsApp <span class="required-star">*</span></label>
+                                <input type="tel" id="pelapor-hp" placeholder="Contoh: 081234567890" autocomplete="tel">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="complaint-section">
+                        <h3 class="section-subheading">Rincian Aduan &amp; Kejadian</h3>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="aduan-kategori">Jenis Pelanggaran <span class="required-star">*</span></label>
+                                <select id="aduan-kategori" required>
+                                    <option value="" disabled selected>Pilih jenis dugaan pelanggaran</option>
+                                    <option value="Korupsi">Tindakan Korupsi / Kerugian Keuangan Negara</option>
+                                    <option value="Pungli">Pungutan Liar (Pungli) pada Pelayanan Publik</option>
+                                    <option value="Gratifikasi">Gratifikasi / Penerimaan Hadiah &amp; Suap</option>
+                                    <option value="Benturan Kepentingan">Benturan Kepentingan Jabatan</option>
+                                    <option value="Penyalahgunaan Wewenang">Penyalahgunaan Wewenang / Jabatan</option>
+                                    <option value="Pelanggaran Disiplin">Pelanggaran Disiplin / Kode Etik ASN</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="aduan-judul">Judul Pengaduan <span class="required-star">*</span></label>
+                                <input type="text" id="aduan-judul" placeholder="Ringkasan pokok dugaan pelanggaran" maxlength="150" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="aduan-tanggal">Tanggal Kejadian <span class="required-star">*</span></label>
+                                <input type="date" id="aduan-tanggal" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="aduan-lokasi">Lokasi / Dinas Terkait (OPD) <span class="required-star">*</span></label>
+                                <input type="text" id="aduan-lokasi" placeholder="Contoh: Dinas Perhubungan Kota Padang" maxlength="200" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aduan-deskripsi">Deskripsi &amp; Kronologi Kejadian <span class="required-star">*</span></label>
+                            <textarea id="aduan-deskripsi" rows="6" maxlength="5000" placeholder="Jelaskan kronologi lengkap (siapa yang terlibat, waktu, lokasi, bentuk pelanggaran, dan nilai/dampak jika ada)." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aduan-bukti">Unggah Bukti Pendukung (Opsional)</label>
+                            <div class="file-upload-zone" id="file-upload-zone">
+                                <input type="file" id="aduan-bukti" class="file-input" accept=".pdf,.jpg,.jpeg,.png,.mp4,.mov,.heic">
+                                <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="upload-icon" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span class="upload-text">Tarik berkas ke sini atau <strong>Pilih Berkas</strong></span>
+                                <span class="upload-hint">Format yang diizinkan: PDF, JPG, JPEG, PNG, MP4, MOV, HEIC (Maksimal 5 MB)</span>
+                                <div id="selected-file-display" class="selected-file-display hidden">
+                                    <span class="file-name" id="selected-file-name"></span>
+                                    <button type="button" class="btn-remove-file" id="btn-remove-file">Hapus</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sr-only" aria-hidden="true">
+                        <label for="aduan-hp-check">Verifikasi Sistem</label>
+                        <input type="text" id="aduan-hp-check" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div id="report-form-error" class="form-alert error hidden" role="alert"></div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-white-outline" data-nav="home">Batalkan</button>
+                        <button type="submit" id="btn-submit-report" class="btn btn-dark">
+                            <span>Kirim Pengaduan</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. TRACK REPORT SECTION -->
+        <section id="section-track" class="app-section">
+            <div class="track-wrapper">
+                <div class="track-search-card">
+                    <div class="form-header text-center">
+                        <span class="section-tag">Pemantauan Mandiri</span>
+                        <h2>Lacak Status Pengaduan Anda</h2>
+                        <p>Masukkan Token Aduan unik yang Anda peroleh setelah mengirim laporan untuk memantau perkembangan penanganan.</p>
+                    </div>
+
+                    <form id="track-search-form" class="track-search-form">
+                        <div class="track-input-group">
+                            <input type="text" id="track-token-input" placeholder="Contoh: WBS-PDG-20261214-X79K2A" required>
+                            <button type="submit" id="btn-track-search" class="btn btn-dark btn-search">Cari Laporan</button>
+                        </div>
+                        <span id="track-loading-msg" class="track-status-msg hidden" aria-live="polite">Sedang mencari data pengaduan...</span>
+                        <span id="track-error-msg" class="track-error-msg hidden" role="alert">Token aduan tidak ditemukan. Periksa kembali kode Anda.</span>
+                    </form>
+                </div>
+
+                <div id="track-results-container" class="track-results-container hidden">
+                    <div class="results-header-card">
+                        <div class="results-header-info">
+                            <span class="report-token-badge" id="display-token">-</span>
+                            <h3 id="display-judul">-</h3>
+                            <p class="display-meta">Diajukan pada: <span id="display-tanggal-masuk">-</span> | Kategori: <strong id="display-kategori">-</strong></p>
+                        </div>
+                        <div class="results-header-status">
+                            <span class="status-badge" id="display-status-badge">-</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-card">
+                        <h3>Linimasa Penanganan Pengaduan</h3>
+                        <div class="timeline-steps">
+                            <div class="timeline-step" id="step-diajukan">
+                                <div class="step-circle">1</div>
+                                <div class="step-content">
+                                    <h4>Laporan Diajukan</h4>
+                                    <p class="step-date" id="date-diajukan">-</p>
+                                    <p class="step-desc">Laporan tercatat di sistem WBS Inspektorat Kota Padang.</p>
+                                    <span class="step-sla-target">Target verifikasi awal: Maks. 1 hari kerja</span>
+                                </div>
+                            </div>
+                            <div class="timeline-step" id="step-diverifikasi">
+                                <div class="step-circle">2</div>
+                                <div class="step-content">
+                                    <h4>Diverifikasi</h4>
+                                    <p class="step-date" id="date-diverifikasi">-</p>
+                                    <p class="step-desc">Inspektorat meninjau keabsahan laporan dan bukti pendukung.</p>
+                                    <span class="step-sla-target">Target penelaahan: Maks. 6 hari kerja</span>
+                                </div>
+                            </div>
+                            <div class="timeline-step" id="step-ditindaklanjuti">
+                                <div class="step-circle">3</div>
+                                <div class="step-content">
+                                    <h4>Ditindaklanjuti</h4>
+                                    <p class="step-date" id="date-ditindaklanjuti">-</p>
+                                    <p class="step-desc">Tim pemeriksa menjalankan investigasi dan telaah lapangan.</p>
+                                    <span class="step-sla-target">Target investigasi: Maks. 14 hari kerja</span>
+                                </div>
+                            </div>
+                            <div class="timeline-step" id="step-selesai">
+                                <div class="step-circle">4</div>
+                                <div class="step-content">
+                                    <h4>Selesai / Ditutup</h4>
+                                    <p class="step-date" id="date-selesai">-</p>
+                                    <p class="step-desc">Pemeriksaan disimpulkan dan hasil penanganan dicatat.</p>
+                                    <span class="step-sla-target">Status akhir penanganan laporan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-details-card">
+                        <h3>Detail Laporan Aduan</h3>
+                        <div class="detail-grid">
+                            <div class="detail-row">
+                                <span class="detail-label">Identitas Pelapor</span>
+                                <span class="detail-value" id="display-pelapor-nama">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Tanggal Kejadian</span>
+                                <span class="detail-value" id="display-tanggal-kejadian">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Lokasi / OPD Kejadian</span>
+                                <span class="detail-value" id="display-lokasi">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Kronologi Kejadian</span>
+                                <span class="detail-value" id="display-deskripsi">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Bukti Pendukung</span>
+                                <span class="detail-value" id="display-bukti-link">Tidak ada bukti dilampirkan.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-response-card">
+                        <h3>Catatan Tanggapan &amp; Komunikasi</h3>
+                        <div class="response-list" id="track-response-list">
+                            <div class="response-empty">Belum ada catatan penanganan dari Inspektorat.</div>
+                        </div>
+
+                        <div class="whistleblower-comment-form">
+                            <h4>Kirim Pesan Tambahan ke Inspektorat</h4>
+                            <p class="comment-hint">Gunakan formulir ini untuk melengkapi keterangan bagi tim pemeriksa tanpa membuka identitas Anda.</p>
+                            <form id="whistleblower-comment-form">
+                                <input type="hidden" id="comment-report-token">
+                                <textarea id="comment-message-input" rows="3" maxlength="2000" placeholder="Tulis informasi tambahan di sini..." required></textarea>
+                                <button type="submit" id="btn-send-comment" class="btn btn-dark btn-sm">Kirim Informasi Tambahan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ADMIN DASHBOARD SECTION (Image 2 Monochrome Dark Sidebar + Split Workspace) -->
+        <section id="section-admin" class="app-section">
+            <div class="admin-shell">
+                <!-- Left Dark Rounded Sidebar -->
+                <aside class="admin-sidebar" aria-label="Menu Admin Inspektorat">
+                    <div class="admin-brand">
+                        <span class="admin-brand-mark">WBS.</span>
+                        <span class="admin-brand-sub">Inspektorat</span>
+                    </div>
+
+                    <nav class="admin-nav">
+                        <button type="button" class="admin-nav-item active" id="admin-filter-all" data-admin-filter="all" title="Semua Aduan">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            <span class="admin-nav-label">Dashboard</span>
+                            <span class="admin-nav-badge" id="admin-badge-all">0</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-filter-diajukan" data-admin-filter="Diajukan" title="Diajukan">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                            </svg>
+                            <span class="admin-nav-label">Diajukan</span>
+                            <span class="admin-nav-badge" id="admin-badge-diajukan">0</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-filter-diverifikasi" data-admin-filter="Diverifikasi" title="Diverifikasi">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <span class="admin-nav-label">Diverifikasi</span>
+                            <span class="admin-nav-badge" id="admin-badge-diverifikasi">0</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-filter-ditindaklanjuti" data-admin-filter="Ditindaklanjuti" title="Ditindaklanjuti">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            <span class="admin-nav-label">Proses</span>
+                            <span class="admin-nav-badge" id="admin-badge-ditindaklanjuti">0</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-filter-selesai" data-admin-filter="Selesai" title="Selesai">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span class="admin-nav-label">Selesai</span>
+                            <span class="admin-nav-badge" id="admin-badge-selesai">0</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-filter-ditolak" data-admin-filter="Ditolak" title="Ditolak">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="15" y1="9" x2="9" y2="15"></line>
+                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                            </svg>
+                            <span class="admin-nav-label">Ditolak</span>
+                            <span class="admin-nav-badge" id="admin-badge-ditolak">0</span>
+                        </button>
+
+                        <div class="admin-nav-divider"></div>
+
+                        <button type="button" class="admin-nav-item" id="admin-nav-analytics" title="Analisa Data Pengaduan">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span class="admin-nav-label">Analisa Data</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-nav-audit" title="Log Audit Trail">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span class="admin-nav-label">Audit Trail</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-nav-sla-guide" title="Panduan SLA">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                            <span class="admin-nav-label">Panduan SLA</span>
+                        </button>
+
+                        <button type="button" class="admin-nav-item" id="admin-nav-change-password" title="Ganti Password">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            <span class="admin-nav-label">Keamanan</span>
+                        </button>
+                    </nav>
+
+                    <button type="button" class="admin-logout-btn" id="btn-admin-logout" title="Keluar Admin Area">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        <span class="admin-nav-label">Keluar</span>
+                    </button>
+                </aside>
+
+                <!-- Admin Main Workspace -->
+                <div class="admin-workspace">
+
+                    <!-- PRIMARY DASHBOARD VIEW -->
+                    <div id="admin-main-view" class="admin-two-col">
+
+                        <!-- LEFT COLUMN: Greeting, Priority Card, Reports List -->
+                        <div class="admin-col-primary">
+                            <div class="admin-greeting-banner">
+                                <div class="greeting-copy">
+                                    <h2 id="admin-greeting-title">Halo, Admin Inspektorat!</h2>
+                                    <p id="admin-greeting-subtitle">Pantau laporan masuk, kendalikan batas SLA, dan tindak lanjuti aduan masyarakat Kota Padang.</p>
+                                </div>
+                                <div class="greeting-emblem">
+                                    <img src="/logo_padang.svg" alt="Lambang Kota Padang" width="52" height="52">
+                                </div>
+                            </div>
+
+                            <!-- Highlighted Priority / Next Action Card (mirrors Image 2 progress card) -->
+                            <div class="admin-priority-row">
+                                <div class="priority-card" id="admin-priority-card">
+                                    <div class="priority-icon-wrap">
+                                        <span id="priority-cat-short">WBS</span>
+                                    </div>
+                                    <div class="priority-meta">
+                                        <strong id="priority-title">Memuat laporan prioritas...</strong>
+                                        <span id="priority-sub">-</span>
+                                    </div>
+                                    <div class="priority-ring-wrap">
+                                        <span class="sla-ring-text" id="sla-compliance-rate">100%</span>
+                                        <span class="sla-ring-label">SLA</span>
+                                    </div>
+                                    <button type="button" id="priority-open-btn" class="btn btn-dark btn-sm">Periksa</button>
+                                </div>
+                                <div class="priority-arrows">
+                                    <button type="button" id="priority-prev-btn" class="circle-icon-btn" aria-label="Laporan prioritas sebelumnya">&larr;</button>
+                                    <button type="button" id="priority-next-btn" class="circle-icon-btn" aria-label="Laporan prioritas berikutnya">&rarr;</button>
+                                </div>
+                            </div>
+
+                            <!-- Reports Section with Tabs & Crisp List (Image 2 Courses List layout) -->
+                            <div class="admin-list-section">
+                                <div class="admin-list-header">
+                                    <h3>Daftar Pengaduan WBS</h3>
+                                    <div class="admin-tab-bar" role="tablist" aria-label="Filter status aduan">
+                                        <button type="button" class="admin-tab active" data-tab-filter="all">Semua</button>
+                                        <button type="button" class="admin-tab" data-tab-filter="Diajukan">Diajukan</button>
+                                        <button type="button" class="admin-tab" data-tab-filter="Diverifikasi">Diverifikasi</button>
+                                        <button type="button" class="admin-tab" data-tab-filter="Ditindaklanjuti">Proses</button>
+                                        <button type="button" class="admin-tab" data-tab-filter="Selesai">Selesai</button>
+                                        <button type="button" class="admin-tab" data-tab-filter="Ditolak">Ditolak</button>
+                                    </div>
+                                </div>
+
+                                <div id="admin-loading-state" class="admin-state-box hidden">Memuat daftar pengaduan...</div>
+                                <div id="admin-error-state" class="admin-state-box error hidden"></div>
+
+                                <div class="admin-report-rows" id="admin-table-body">
+                                    <!-- Rows rendered dynamically by app.js -->
+                                </div>
+
+                                <nav id="admin-pagination" class="admin-pagination hidden" aria-label="Navigasi halaman daftar pengaduan"></nav>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: Search, KPI Tiles, Real Trend Chart, Security/SLA Box -->
+                        <div class="admin-col-secondary">
+                            <div class="admin-top-utility">
+                                <div class="admin-search-wrap">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                    <input type="search" id="admin-search-input" placeholder="Cari token, judul, atau OPD...">
+                                </div>
+                                <div class="admin-user-chip">
+                                    <span class="admin-avatar-dot" id="admin-avatar-initial">A</span>
+                                    <span id="admin-chip-username">Admin</span>
+                                </div>
+                            </div>
+
+                            <!-- 2 Big KPI Tiles (mirrors Image 2: 11 & 4) -->
+                            <div class="admin-kpi-pair">
+                                <div class="admin-kpi-tile">
+                                    <span class="kpi-big-num" id="admin-stat-total">0</span>
+                                    <span class="kpi-tile-lbl">Total aduan<br>tercatat</span>
+                                </div>
+                                <div class="admin-kpi-tile">
+                                    <span class="kpi-big-num" id="admin-stat-pending">0</span>
+                                    <span class="kpi-tile-lbl">Laporan baru<br>menunggu telaah</span>
+                                </div>
+                            </div>
+
+                            <!-- Secondary SLA & Progress Strip -->
+                            <div class="admin-mini-stats">
+                                <div class="mini-stat-item">
+                                    <span>Diproses</span>
+                                    <strong id="admin-stat-process">0</strong>
+                                </div>
+                                <div class="mini-stat-item">
+                                    <span>Selesai</span>
+                                    <strong id="admin-stat-resolved">0</strong>
+                                </div>
+                                <div class="mini-stat-item">
+                                    <span>Tepat SLA</span>
+                                    <strong id="sla-stat-safe">0</strong>
+                                </div>
+                                <div class="mini-stat-item">
+                                    <span>Jatuh Tempo</span>
+                                    <strong id="sla-stat-warning">0</strong>
+                                </div>
+                                <div class="mini-stat-item">
+                                    <span>Terlambat</span>
+                                    <strong id="sla-stat-overdue">0</strong>
+                                </div>
+                            </div>
+
+                            <!-- Real Data Line Chart (mirrors Image 2 "Your statistics" chart) -->
+                            <div class="admin-chart-card">
+                                <div class="chart-card-top">
+                                    <div>
+                                        <h3>Statistik Aduan Masuk</h3>
+                                        <p class="chart-subtitle" id="chart-question-label">Jumlah laporan masuk 7 hari terakhir</p>
+                                    </div>
+                                    <select id="admin-chart-period" class="chart-period-select" aria-label="Pilih rentang waktu grafik">
+                                        <option value="7d" selected>7 Hari</option>
+                                        <option value="6m">6 Bulan</option>
+                                    </select>
+                                </div>
+                                <div id="admin-trend-chart" class="trend-chart-container" aria-label="Grafik tren pengaduan masuk"></div>
+                            </div>
+
+                            <!-- Security & SLA Quick Action Card (replaces promo box in Image 2) -->
+                            <div class="admin-security-card">
+                                <div class="security-card-copy">
+                                    <h3>Keamanan &amp; SLA Sistem</h3>
+                                    <p>Identitas pelapor terenkripsi AES-256-GCM. Tinjau batas waktu SLA atau perbarui sandi berkala.</p>
+                                    <div class="security-card-actions">
+                                        <button type="button" id="btn-quick-sla" class="btn btn-dark btn-sm">Panduan SLA</button>
+                                        <button type="button" id="btn-quick-pass" class="btn btn-white-outline btn-sm">Ubah Sandi</button>
+                                    </div>
+                                </div>
+                                <div class="security-card-art" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="44" height="44" stroke="#111111" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLA GUIDE VIEW -->
+                    <div id="admin-sla-guide" class="admin-subview hidden">
+                        <div class="subview-header">
+                            <div>
+                                <h2>Panduan SLA Penanganan Pengaduan WBS</h2>
+                                <p>Standar batas waktu penanganan setiap tahapan laporan Whistleblowing System Inspektorat Kota Padang.</p>
+                            </div>
+                            <button type="button" class="btn btn-white-outline btn-sm" id="btn-back-from-sla">Kembali ke Dashboard</button>
+                        </div>
+
+                        <div class="sla-table-container">
+                            <div class="table-responsive">
+                                <table class="sla-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tahapan Status</th>
+                                            <th>Pemicu Perubahan Status</th>
+                                            <th>Batas Waktu</th>
+                                            <th>Target Tindakan Admin</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="status-badge diajukan">Diajukan</span></td>
+                                            <td>Pelapor berhasil mengirim laporan via formulir</td>
+                                            <td><strong>1 Hari Kerja</strong></td>
+                                            <td>Verifikasi awal, baca laporan, dan ubah status ke Diverifikasi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="status-badge diverifikasi">Diverifikasi</span></td>
+                                            <td>Admin mengubah status dari Diajukan ke Diverifikasi</td>
+                                            <td><strong>6 Hari Kerja</strong></td>
+                                            <td>Selesaikan telaah kelayakan dan putuskan tindak lanjut</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="status-badge ditindaklanjuti">Ditindaklanjuti</span></td>
+                                            <td>Admin mengubah status ke Ditindaklanjuti</td>
+                                            <td><strong>14 Hari Kerja</strong></td>
+                                            <td>Tim pemeriksa menjalankan investigasi lapangan dan menyusun hasil</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="status-badge selesai">Selesai</span></td>
+                                            <td>Admin menutup kasus setelah investigasi tuntas</td>
+                                            <td><strong>Tuntas</strong></td>
+                                            <td>Kasus ditutup resmi dengan catatan hasil pemeriksaan</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="status-badge ditolak">Ditolak</span></td>
+                                            <td>Laporan tidak memenuhi syarat atau di luar kewenangan</td>
+                                            <td><strong>Ditutup</strong></td>
+                                            <td>Laporan ditutup dengan alasan penolakan yang tercatat untuk pelapor</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ANALYTICS SUBVIEW (Executive Data Analysis & Charts) -->
+                    <div id="admin-analytics-view" class="admin-subview hidden">
+                        <div class="subview-header">
+                            <div>
+                                <h2>Analisa Data Pengaduan WBS</h2>
+                                <p>Ringkasan statistik eksekutif, tren pengaduan, kepatuhan SLA, dan pemetaan kategori/OPD Kota Padang.</p>
+                            </div>
+                            <div class="analytics-header-actions">
+                                <select id="analytics-period" class="chart-period-select" aria-label="Periode tren analisa data">
+                                    <option value="7d" selected>Tren 7 Hari</option>
+                                    <option value="30d">Tren 30 Hari</option>
+                                    <option value="6m">Tren 6 Bulan</option>
+                                </select>
+                                <button type="button" class="btn btn-white-outline btn-sm" id="btn-back-from-analytics">Kembali ke Dashboard</button>
+                            </div>
+                        </div>
+
+                        <div class="analytics-kpi-grid">
+                            <article class="analytics-kpi-card">
+                                <span class="analytics-kpi-label">Total Pengaduan</span>
+                                <strong class="analytics-kpi-val" id="ana-total">0</strong>
+                                <span class="analytics-kpi-sub" id="ana-anon-split">0 Anonim &bull; 0 Bernama</span>
+                            </article>
+                            <article class="analytics-kpi-card">
+                                <span class="analytics-kpi-label">Kepatuhan SLA</span>
+                                <strong class="analytics-kpi-val" id="ana-sla-rate">100%</strong>
+                                <span class="analytics-kpi-sub" id="ana-sla-sub">0 aman &bull; 0 terlambat</span>
+                            </article>
+                            <article class="analytics-kpi-card">
+                                <span class="analytics-kpi-label">Tingkat Penyelesaian</span>
+                                <strong class="analytics-kpi-val" id="ana-resolution-rate">0%</strong>
+                                <span class="analytics-kpi-sub" id="ana-resolution-sub">0 selesai &bull; 0 aktif</span>
+                            </article>
+                            <article class="analytics-kpi-card">
+                                <span class="analytics-kpi-label">Kelengkapan Bukti</span>
+                                <strong class="analytics-kpi-val" id="ana-evidence-rate">0%</strong>
+                                <span class="analytics-kpi-sub" id="ana-evidence-sub">0 dari 0 berlampiran</span>
+                            </article>
+                        </div>
+
+                        <div class="analytics-charts-grid">
+                            <section class="analytics-card analytics-card-wide">
+                                <div class="analytics-card-head">
+                                    <div>
+                                        <h3>Tren Volume Pengaduan Masuk</h3>
+                                        <p id="ana-trend-subtitle">Distribusi jumlah aduan masuk dalam 7 hari terakhir</p>
+                                    </div>
+                                </div>
+                                <div id="ana-trend-chart" class="analytics-chart-body"></div>
+                            </section>
+
+                            <section class="analytics-card">
+                                <div class="analytics-card-head">
+                                    <div>
+                                        <h3>Komposisi Status Penanganan</h3>
+                                        <p>Proporsi status seluruh aduan yang tercatat</p>
+                                    </div>
+                                </div>
+                                <div id="ana-status-chart" class="analytics-chart-body"></div>
+                            </section>
+
+                            <section class="analytics-card">
+                                <div class="analytics-card-head">
+                                    <div>
+                                        <h3>Kinerja SLA, Identitas &amp; Bukti</h3>
+                                        <p>Sebaran ketepatan waktu, anonimitas, dan dukungan bukti</p>
+                                    </div>
+                                </div>
+                                <div id="ana-sla-identity-chart" class="analytics-chart-body"></div>
+                            </section>
+
+                            <section class="analytics-card analytics-card-wide">
+                                <div class="analytics-card-head">
+                                    <div>
+                                        <h3>Distribusi Jenis Dugaan Pelanggaran</h3>
+                                        <p>Peringkat jumlah aduan berdasarkan 6 kategori resmi WBS</p>
+                                    </div>
+                                </div>
+                                <div id="ana-category-chart" class="analytics-chart-body"></div>
+                            </section>
+
+                            <section class="analytics-card analytics-card-wide">
+                                <div class="analytics-card-head">
+                                    <div>
+                                        <h3>Top OPD / Lokasi Paling Banyak Dilaporkan</h3>
+                                        <p>Unit kerja atau lokasi dengan frekuensi aduan tertinggi (Aktif vs Selesai)</p>
+                                    </div>
+                                </div>
+                                <div id="ana-opd-chart" class="analytics-chart-body"></div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- AUDIT TRAIL LOG VIEW (Paginated Server-Side 5/Page) -->
+                    <div id="admin-audit-view" class="admin-subview hidden">
+                        <div class="subview-header">
+                            <div>
+                                <h2>Log Audit Trail Sistem</h2>
+                                <p>Catatan aktivitas autentikasi, perubahan status, dan peristiwa keamanan (paginasi server 5 log/halaman; IP pelapor publik tidak dicatat).</p>
+                            </div>
+                            <div class="audit-toolbar">
+                                <select id="audit-level-filter" class="chart-period-select" aria-label="Filter level log audit">
+                                    <option value="ALL" selected>Semua Level</option>
+                                    <option value="INFO">INFO</option>
+                                    <option value="WARN">WARN</option>
+                                    <option value="ERROR">ERROR</option>
+                                    <option value="SYSTEM">SYSTEM</option>
+                                </select>
+                                <button type="button" class="btn btn-white-outline btn-sm" id="btn-back-from-audit">Kembali ke Dashboard</button>
+                            </div>
+                        </div>
+
+                        <div id="admin-audit-loading" class="admin-state-box hidden">Memuat log audit trail...</div>
+                        <div id="admin-audit-list" class="audit-log-list"></div>
+                        <nav id="admin-audit-pagination" class="admin-pagination hidden" aria-label="Navigasi halaman log audit"></nav>
+                    </div>
+
+                    <!-- CHANGE PASSWORD VIEW -->
+                    <div id="admin-change-password-section" class="admin-subview hidden">
+                        <div class="subview-header">
+                            <div>
+                                <h2>Pengaturan Keamanan &amp; Ubah Sandi Admin</h2>
+                                <p>Perubahan sandi otomatis mencabut seluruh sesi aktif dan mewajibkan login ulang.</p>
+                            </div>
+                            <button type="button" class="btn btn-white-outline btn-sm" id="btn-back-from-pass">Kembali ke Dashboard</button>
+                        </div>
+
+                        <div class="security-settings-grid">
+                            <div class="password-card-box">
+                                <h3 class="security-card-title">Ubah Password Admin</h3>
+                                <form id="admin-change-password-form">
+                                    <input type="text" id="change-pass-username" name="username" autocomplete="username" value="admin" class="sr-only" tabindex="-1" aria-hidden="true">
+                                    <div class="form-group">
+                                        <label for="change-pass-current">Password Lama <span class="required-star">*</span></label>
+                                        <input type="password" id="change-pass-current" required autocomplete="current-password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="change-pass-new">Password Baru <span class="required-star">*</span></label>
+                                        <input type="password" id="change-pass-new" placeholder="Minimal 12 karakter (huruf besar, kecil, angka, simbol)" required autocomplete="new-password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="change-pass-confirm">Konfirmasi Password Baru <span class="required-star">*</span></label>
+                                        <input type="password" id="change-pass-confirm" required autocomplete="new-password">
+                                    </div>
+                                    <div id="change-pass-feedback" class="form-alert hidden" role="alert"></div>
+                                    <button type="submit" class="btn btn-dark btn-block">Simpan Password Baru</button>
+                                </form>
+
+                                <div class="danger-zone-box">
+                                    <div>
+                                        <strong>Reset Data Pengujian (Non-Produksi)</strong>
+                                        <p>Menghapus seluruh baris laporan di basis data lokal/staging.</p>
+                                    </div>
+                                    <button type="button" class="btn btn-outline-danger btn-sm" id="btn-reset-mock-data">Kosongkan Data</button>
+                                </div>
+                            </div>
+
+                            <div class="totp-setup-card" id="admin-totp-panel">
+                                <div class="totp-card-header">
+                                    <div>
+                                        <h3 class="security-card-title">Autentikasi 2 Faktor (TOTP)</h3>
+                                        <p class="totp-card-desc">Lindungi akun pemeriksa dengan kode OTP 6 digit dari Google Authenticator, Aegis, atau Microsoft Authenticator.</p>
+                                    </div>
+                                    <span id="totp-status-badge" class="totp-badge off">Nonaktif</span>
+                                </div>
+
+                                <div id="totp-off-actions" class="totp-actions-row">
+                                    <button type="button" class="btn btn-dark btn-sm" id="btn-totp-setup">Aktifkan 2FA Authenticator</button>
+                                </div>
+
+                                <div id="totp-setup-area" class="totp-setup-area hidden">
+                                    <div class="totp-qr-wrap">
+                                        <img id="totp-qr-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="QR Code Authenticator WBS" class="totp-qr-img">
+                                    </div>
+                                    <p class="totp-secret-label">Kunci Setup Manual (Base32):</p>
+                                    <code id="totp-secret-display" class="totp-secret-code">-</code>
+
+                                    <form id="admin-totp-enable-form" class="totp-verify-form">
+                                        <div class="form-group">
+                                            <label for="totp-enable-password">Password Admin Saat Ini <span class="required-star">*</span></label>
+                                            <input type="password" id="totp-enable-password" required autocomplete="current-password">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="totp-enable-code">Kode OTP 6 Digit <span class="required-star">*</span></label>
+                                            <input type="text" id="totp-enable-code" placeholder="000000" maxlength="6" inputmode="numeric" required autocomplete="one-time-code">
+                                        </div>
+                                        <button type="submit" class="btn btn-dark btn-block">Verifikasi &amp; Aktifkan 2FA</button>
+                                    </form>
+                                </div>
+
+                                <form id="admin-totp-disable-form" class="totp-verify-form hidden">
+                                    <p class="totp-active-note">2FA aktif. Setiap login admin wajib memasukkan kode OTP Authenticator yang tidak dapat dipakai ulang (anti-replay).</p>
+                                    <div class="form-group">
+                                        <label for="totp-disable-password">Password Admin Saat Ini <span class="required-star">*</span></label>
+                                        <input type="password" id="totp-disable-password" required autocomplete="current-password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="totp-disable-code">Kode OTP 6 Digit Saat Ini <span class="required-star">*</span></label>
+                                        <input type="text" id="totp-disable-code" placeholder="000000" maxlength="6" inputmode="numeric" required autocomplete="one-time-code">
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-danger btn-block">Nonaktifkan 2FA</button>
+                                </form>
+
+                                <div id="totp-feedback" class="form-alert hidden" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MOBILE PWA BOTTOM NAVIGATION BAR -->
+    <nav class="pwa-bottom-nav" aria-label="Navigasi Mobile">
+        <button type="button" class="bottom-nav-btn active" id="bnav-home" data-nav="home">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Beranda</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" id="bnav-stats" data-nav="stats">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Statistik</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" id="bnav-report" data-nav="report">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Lapor</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" id="bnav-track" data-nav="track">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Lacak</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" id="bnav-admin">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Admin</span>
+        </button>
+    </nav>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Inspektorat Daerah Kota Padang</h3>
+                <p>Jl. Sawahan Nomor 50, Sawahan Timur, Kec. Padang Timur, Kota Padang, Sumatera Barat</p>
+                <p>Email: <a href="mailto:inspektorat@padang.go.id">inspektorat@padang.go.id</a> | Telp: (0751) 461011</p>
+                <div class="footer-social-icons" aria-label="Kanal Resmi Inspektorat Kota Padang">
+                    <a href="https://wa.me/628117180117" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="WhatsApp Inspektorat Kota Padang (08117180117)" title="WhatsApp (08117180117)">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path>
+                            <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.6c.2 0 .4.1.5.4l.8 1.9c.1.2.1.5-.1.7l-.5.6a6.4 6.4 0 0 0 2.7 2.7l.6-.5c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .5-.4.7-.6.4-1.8.6-3.4-.1-1.9-.8-3.9-2.8-4.7-4.7-.7-1.6-.5-2.8-.1-3.4z" fill="currentColor" stroke="none"></path>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/inspektoratpdg" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram Inspektorat Kota Padang (@inspektoratpdg)" title="Instagram (@inspektoratpdg)">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="#home" data-nav="home">Beranda</a>
+                <a href="#guide" data-nav="guide">Cara Melapor</a>
+                <a href="#stats" data-nav="stats">Statistik</a>
+                <a href="#report" data-nav="report">Buat Aduan</a>
+                <a href="#track" data-nav="track">Lacak Laporan</a>
+                <a href="#admin" id="footer-admin-link">Admin Area</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Inspektorat Kota Padang. Seluruh Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 0: FIRST-VISIT TUTORIAL PROMPT (Shown Strictly Once) -->
+    <div id="modal-welcome-guide" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-welcome-title">
+        <div class="modal-card modal-card-sm">
+            <button type="button" class="modal-close" id="btn-close-welcome-guide" aria-label="Tutup panduan">&times;</button>
+            <div class="welcome-guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+            </div>
+            <h2 id="modal-welcome-title">Ayo Tonton Dulu Bagaimana Cara Melapor</h2>
+            <p class="welcome-modal-desc">Simak panduan singkat berdurasi 2 menit untuk mengetahui cara mengirim laporan secara anonim, menyimpan nomor tiket, dan memantau prosesnya.</p>
+            <div class="welcome-modal-actions">
+                <button type="button" class="btn btn-dark btn-block" id="btn-watch-guide">Tonton Cara Melapor</button>
+                <button type="button" class="btn btn-white-outline btn-block" id="btn-skip-guide">Lain Kali Saja</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: SUCCESS COMPLAINT -->
+    <div id="modal-success" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
+        <div class="modal-card">
+            <div class="modal-icon-ok" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h2 id="modal-success-title">Laporan Pengaduan Berhasil Dikirim</h2>
+            <p>Terima kasih atas partisipasi Anda menjaga integritas di lingkungan Pemerintah Kota Padang.</p>
+
+            <div class="token-container">
+                <span class="token-label">SIMPAN TOKEN RAHASIA INI UNTUK MELACAK LAPORAN:</span>
+                <div class="token-display">
+                    <span id="success-token-val">-</span>
+                    <button type="button" class="btn-copy" id="btn-copy-token">Salin</button>
+                </div>
+                <span id="copy-status-msg" class="copy-status-msg hidden">Token berhasil disalin</span>
+            </div>
+
+            <div class="modal-warning">
+                <strong>PENTING:</strong> Catat atau salin token di atas. Jika Anda melapor secara anonim, token ini tidak dapat dicari berdasarkan data diri.
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-dark btn-block" id="btn-close-success">Tutup dan Lacak Aduan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADMIN LOGIN PORTAL (Single-step generic error + optional TOTP MFA) -->
+    <div id="modal-admin-login" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
+        <div class="modal-card modal-card-sm">
+            <button type="button" class="modal-close" id="btn-close-login" aria-label="Tutup jendela login">&times;</button>
+            <div class="form-header text-center">
+                <h2 id="modal-login-title">Portal Admin Inspektorat</h2>
+                <p>Khusus petugas pemeriksa berwenang Inspektorat Kota Padang.</p>
+            </div>
+
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-username">Username <span class="required-star">*</span></label>
+                    <input type="text" id="admin-username" placeholder="Masukkan username admin" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password <span class="required-star">*</span></label>
+                    <input type="password" id="admin-password" placeholder="Masukkan password admin" required autocomplete="current-password">
+                </div>
+                <div class="form-group hidden" id="login-totp-group">
+                    <label for="admin-totp">Kode OTP Authenticator (2FA) <span class="required-star">*</span></label>
+                    <input type="text" id="admin-totp" placeholder="6 digit kode OTP" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+                </div>
+                <div id="login-error-msg" class="form-alert error hidden" role="alert"></div>
+                <button type="submit" id="login-submit-btn" class="btn btn-dark btn-block">Masuk Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ADMIN DETAIL ADUAN & UPDATE STATUS -->
+    <div id="modal-admin-detail" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-detail-title">
+        <div class="modal-card modal-card-lg">
+            <button type="button" class="modal-close" id="btn-close-detail" aria-label="Tutup rincian aduan">&times;</button>
+            <div class="admin-detail-header">
+                <h2 id="modal-detail-title">Rincian Pengaduan WBS</h2>
+                <span class="report-token-badge" id="admin-detail-token">-</span>
+            </div>
+
+            <div class="admin-detail-body">
+                <div class="admin-detail-col-left">
+                    <div class="detail-block">
+                        <h3>Informasi Pengaduan</h3>
+                        <div class="admin-detail-table">
+                            <div class="admin-detail-row"><span class="lbl">Tanggal Pengaduan</span><span class="val" id="admin-detail-date">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">Kategori Aduan</span><span class="val" id="admin-detail-cat">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">Judul Laporan</span><span class="val text-bold" id="admin-detail-title">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">OPD Terkait</span><span class="val" id="admin-detail-opd">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">Tanggal Kejadian</span><span class="val" id="admin-detail-incident-date">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">Status &amp; Batas SLA</span><span class="val" id="admin-detail-sla">-</span></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Identitas Pelapor</h3>
+                        <div class="admin-detail-table">
+                            <div class="admin-detail-row"><span class="lbl">Tipe Pelaporan</span><span class="val" id="admin-detail-reporter-type">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">Nama Pelapor</span><span class="val text-bold" id="admin-detail-reporter-name">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">NIK</span><span class="val" id="admin-detail-reporter-nik">-</span></div>
+                            <div class="admin-detail-row"><span class="lbl">Email / No. HP</span><span class="val" id="admin-detail-reporter-contact">-</span></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Kronologi Kejadian</h3>
+                        <div class="admin-detail-desc" id="admin-detail-desc">-</div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Bukti Lampiran</h3>
+                        <div class="admin-detail-file" id="admin-detail-file">Tidak ada bukti dilampirkan.</div>
+                    </div>
+
+                    <div class="detail-block detail-danger-block">
+                        <h3>Penghapusan / Retensi Data</h3>
+                        <p class="comment-hint">Hapus laporan ini beserta seluruh lampiran terenkripsi di server jika bersifat duplikat atau selesai masa retensi.</p>
+                        <button type="button" id="btn-admin-delete-report" class="btn btn-outline-danger btn-sm">Hapus Aduan Permanen</button>
+                    </div>
+                </div>
+
+                <div class="admin-detail-col-right">
+                    <div class="action-block">
+                        <h3>Ubah Status Aduan</h3>
+                        <form id="admin-update-status-form">
+                            <input type="hidden" id="admin-update-token">
+
+                            <div class="form-group">
+                                <label for="admin-status-select">Status Pengaduan</label>
+                                <select id="admin-status-select" required>
+                                    <option value="Diajukan">Diajukan (Baru)</option>
+                                    <option value="Diverifikasi">Diverifikasi (Proses Awal)</option>
+                                    <option value="Ditindaklanjuti">Ditindaklanjuti (Investigasi)</option>
+                                    <option value="Selesai">Selesai (Ditutup)</option>
+                                    <option value="Ditolak">Ditolak</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-response-text">Catatan / Tanggapan Resmi</label>
+                                <textarea id="admin-response-text" rows="4" maxlength="3000" placeholder="Tuliskan perkembangan telaah atau permintaan klarifikasi..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-response-file">Lampirkan Dokumen Resmi (Opsional)</label>
+                                <input type="file" id="admin-response-file" accept=".pdf,.jpg,.jpeg,.png,.mp4,.mov,.heic">
+                                <span class="upload-hint">Format: PDF, JPG, PNG, MP4, MOV, HEIC (Maksimal 5 MB)</span>
+                            </div>
+
+                            <button type="submit" id="btn-save-status" class="btn btn-dark btn-block">Simpan &amp; Perbarui Status</button>
+                        </form>
+                    </div>
+
+                    <div class="action-block">
+                        <h3>Riwayat Tanggapan Kasus</h3>
+                        <div class="admin-history-timeline" id="admin-detail-history-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: STEP-UP PASSWORD CONFIRMATION FOR PERMANENT DELETE -->
+    <div id="modal-confirm-delete" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-delete-title">
+        <div class="modal-card modal-card-sm">
+            <button type="button" class="modal-close" id="btn-close-confirm-delete" aria-label="Tutup konfirmasi hapus">&times;</button>
+            <div class="form-header text-center">
+                <h2 id="modal-confirm-delete-title">Konfirmasi Penghapusan Permanen</h2>
+                <p>Masukkan password admin saat ini untuk menghapus permanen laporan <strong id="delete-confirm-token">-</strong> beserta seluruh bukti terenkripsinya.</p>
+            </div>
+            <form id="admin-confirm-delete-form">
+                <input type="hidden" id="delete-confirm-token-input">
+                <div class="form-group">
+                    <label for="delete-confirm-password">Password Admin Saat Ini <span class="required-star">*</span></label>
+                    <input type="password" id="delete-confirm-password" placeholder="Masukkan password admin" required autocomplete="current-password">
+                </div>
+                <div id="delete-confirm-error" class="form-alert error hidden" role="alert"></div>
+                <div class="welcome-modal-actions">
+                    <button type="submit" id="btn-confirm-delete-submit" class="btn btn-outline-danger btn-block">Hapus Permanen</button>
+                    <button type="button" id="btn-cancel-delete" class="btn btn-white-outline btn-block">Batalkan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

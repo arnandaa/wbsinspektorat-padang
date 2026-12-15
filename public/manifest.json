@@ -1,0 +1,40 @@
+{
+  "name": "Whistleblowing System Inspektorat Kota Padang",
+  "short_name": "WBS Padang",
+  "description": "Portal pengaduan pelanggaran resmi Inspektorat Daerah Kota Padang yang aman dan terlindungi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF9F6",
+  "theme_color": "#111111",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buat Aduan Baru",
+      "short_name": "Buat Aduan",
+      "url": "/#report",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Lacak Laporan",
+      "short_name": "Lacak",
+      "url": "/#track",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

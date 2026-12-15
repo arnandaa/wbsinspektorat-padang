@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Environment variables (JANGAN di-push ke GitHub!)
+.env
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+reports.json
+reports_backup.json
+
+# Log files
+server.log
+storage/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Internal pre-audit, pentest, & evidence artifacts (jangan push ke GitHub/staging)
+push1.pdf
+push2.pdf
+evidence*.pdf
+tutorial_*.mp4
+test-results/
+e2e-fixtures/
+
+# Legacy drafts, local AI tooling, & internal audit/planning docs (hanya arsip lokal)
+backend/
+frontend/
+tools/
+.agents/
+AGENTS.md
+GEMINI.md
+skills-lock.json
+DESIGN.md
+PRD.md
+SDLC.md
+TECHSTACK.md
+SECURITY.md
+SKILL bssn.md
+
