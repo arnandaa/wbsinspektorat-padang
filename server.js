@@ -308,6 +308,7 @@ const KEY_PII = deriveDomainKey('wbs-padang-pii-v2');
 const KEY_CONTENT = deriveDomainKey('wbs-padang-content-v2');
 const KEY_FILE = deriveDomainKey('wbs-padang-evidence-v2');
 const KEY_BLIND = deriveDomainKey('wbs-padang-token-hmac-v2');
+const KEY_AUTH = deriveDomainKey('wbs-padang-auth-v2');
 
 function computeTokenHash(token) {
     const clean = String(token || '').trim().toUpperCase();
@@ -1032,12 +1033,57 @@ async function setSecurityKv(key, valueObj, expiresAtMs = null) {
     }
 }
 
+async function setSecurityKvStrict(key, valueObj, expiresAtMs = null) {
+    const valStr = JSON.stringify(valueObj);
+    await pool.query('DELETE FROM security_kv WHERE k = $1', [key]);
+    await pool.query('INSERT INTO security_kv (k, v, expires_at) VALUES ($1, $2, $3)', [key, valStr, expiresAtMs]);
+}
+
 async function deleteSecurityKv(key) {
     try {
         await pool.query('DELETE FROM security_kv WHERE k = $1', [key]);
     } catch {
         // Ignore cleanup failure
     }
+}
+
+function fingerprintSecret(val) {
+    return crypto.createHash('sha256').update(String(val || '')).digest('hex');
+}
+
+async function getActiveAdminPasswordHash() {
+    try {
+        const dbObj = await getSecurityKv('auth:admin_password_hash');
+        const envFp = fingerprintSecret(process.env.ADMIN_PASSWORD_HASH || '');
+        if (dbObj && typeof dbObj.value === 'string' && dbObj.baseEnvFp === envFp) {
+            const decrypted = decryptTextWithKey(dbObj.value, KEY_AUTH);
+            if (decrypted && !decrypted.startsWith('v2:')) {
+                return decrypted;
+            }
+        }
+    } catch {
+        // Fall back to environment variable on lookup failure
+    }
+    return process.env.ADMIN_PASSWORD_HASH || null;
+}
+
+async function getActiveTotpSecret() {
+    try {
+        const dbObj = await getSecurityKv('auth:admin_totp_secret');
+        const envFp = fingerprintSecret(process.env.ADMIN_TOTP_SECRET || '');
+        if (dbObj && dbObj.baseEnvFp === envFp) {
+            if (dbObj.disabled === true) return null;
+            if (typeof dbObj.value === 'string') {
+                const decrypted = decryptTextWithKey(dbObj.value, KEY_AUTH);
+                if (decrypted && !decrypted.startsWith('v2:')) {
+                    return decrypted;
+                }
+            }
+        }
+    } catch {
+        // Fall back to environment variable on lookup failure
+    }
+    return process.env.ADMIN_TOTP_SECRET || null;
 }
 
 async function getLastTotpCounter(replayKey) {
@@ -1054,7 +1100,7 @@ async function setLastTotpCounter(replayKey, counter) {
 
 async function verifyAdminPassword(candidate) {
     const adminPass = process.env.ADMIN_PASSWORD;
-    const adminPassHash = process.env.ADMIN_PASSWORD_HASH;
+    const adminPassHash = await getActiveAdminPasswordHash();
     if (adminPassHash) {
         return bcrypt.compare(candidate, adminPassHash);
     }
@@ -1391,9 +1437,10 @@ app.get('/api/auth/config', async (req, res) => {
         if (cookies.wbs_admin_session) {
             const session = await verifySessionToken(cookies.wbs_admin_session);
             if (session) {
+                const activeTotp = await getActiveTotpSecret();
                 return res.json({
                     success: true,
-                    mfaEnabled: Boolean(process.env.ADMIN_TOTP_SECRET),
+                    mfaEnabled: Boolean(activeTotp),
                     authenticated: true,
                     username: session.username,
                     csrfToken: session.csrfToken
@@ -1680,8 +1727,8 @@ app.post('/api/login', loginLimiter, async (req, res) => {
 
     const adminUser = process.env.ADMIN_USERNAME;
     const adminPass = process.env.ADMIN_PASSWORD;
-    const adminPassHash = process.env.ADMIN_PASSWORD_HASH;
-    const totpSecret = process.env.ADMIN_TOTP_SECRET;
+    const adminPassHash = await getActiveAdminPasswordHash();
+    const totpSecret = await getActiveTotpSecret();
 
     if (!adminUser || (!adminPassHash && (!adminPass || IS_PROD))) {
         writeLog('ERROR', 'Admin credentials are not configured securely');
@@ -1818,9 +1865,21 @@ app.post('/api/admin/change-password', authenticateAdmin, async (req, res) => {
         }
 
         const newHash = await bcrypt.hash(newPassword, 12);
-        updateEnvKey('ADMIN_PASSWORD_HASH', newHash, ['ADMIN_PASSWORD']);
-        process.env.ADMIN_PASSWORD_HASH = newHash;
-        delete process.env.ADMIN_PASSWORD;
+        const persistedToEnv = updateEnvKey('ADMIN_PASSWORD_HASH', newHash, ['ADMIN_PASSWORD']);
+        if (persistedToEnv) {
+            process.env.ADMIN_PASSWORD_HASH = newHash;
+            delete process.env.ADMIN_PASSWORD;
+            await deleteSecurityKv('auth:admin_password_hash');
+        } else {
+            await setSecurityKvStrict(
+                'auth:admin_password_hash',
+                {
+                    value: encryptTextWithKey(newHash, KEY_AUTH),
+                    baseEnvFp: fingerprintSecret(process.env.ADMIN_PASSWORD_HASH || '')
+                },
+                null
+            );
+        }
 
         await pool.query('UPDATE admin_sessions SET revoked = 1 WHERE username = $1', [req.adminUser]);
         res.clearCookie('wbs_admin_session', { path: '/' });
@@ -1834,10 +1893,11 @@ app.post('/api/admin/change-password', authenticateAdmin, async (req, res) => {
 });
 
 // TOTP 2FA status, local QR setup, activation, and verified deactivation
-app.get('/api/admin/totp/status', authenticateAdmin, (req, res) => {
+app.get('/api/admin/totp/status', authenticateAdmin, async (req, res) => {
+    const activeTotp = await getActiveTotpSecret();
     res.json({
         success: true,
-        enabled: Boolean(process.env.ADMIN_TOTP_SECRET),
+        enabled: Boolean(activeTotp),
         issuer: 'WBS Inspektorat Padang'
     });
 });
@@ -1854,10 +1914,16 @@ app.post('/api/admin/totp/setup', authenticateAdmin, async (req, res) => {
             errorCorrectionLevel: 'M'
         });
 
+        const expiresAt = Date.now() + 10 * 60 * 1000;
         pendingTotpSecrets.set(req.adminSession.jti, {
             secret,
-            expiresAt: Date.now() + 10 * 60 * 1000
+            expiresAt
         });
+        await setSecurityKvStrict(
+            `totp_pending:${req.adminSession.jti}`,
+            { value: encryptTextWithKey(secret, KEY_AUTH), expiresAt },
+            expiresAt
+        );
 
         writeLog('INFO', `TOTP 2FA setup initiated by ${req.adminUser} from IP ${req.ip}`);
         res.json({
@@ -1880,9 +1946,19 @@ app.post('/api/admin/totp/enable', authenticateAdmin, async (req, res) => {
             return res.status(400).json({ success: false, message: 'Password saat ini dan kode OTP 6 digit wajib diisi' });
         }
 
-        const pending = pendingTotpSecrets.get(req.adminSession.jti);
+        let pending = pendingTotpSecrets.get(req.adminSession.jti);
+        if (!pending) {
+            const dbPending = await getSecurityKv(`totp_pending:${req.adminSession.jti}`);
+            if (dbPending && typeof dbPending.value === 'string') {
+                const decSecret = decryptTextWithKey(dbPending.value, KEY_AUTH);
+                if (decSecret && !decSecret.startsWith('v2:')) {
+                    pending = { secret: decSecret, expiresAt: Number(dbPending.expiresAt || 0) };
+                }
+            }
+        }
         if (!pending || Date.now() > pending.expiresAt) {
             pendingTotpSecrets.delete(req.adminSession.jti);
+            await deleteSecurityKv(`totp_pending:${req.adminSession.jti}`);
             return res.status(400).json({ success: false, message: 'Sesi konfigurasi 2FA sudah kedaluwarsa. Klik Buat QR 2FA ulang.' });
         }
 
@@ -1899,17 +1975,30 @@ app.post('/api/admin/totp/enable', authenticateAdmin, async (req, res) => {
 
         await setLastTotpCounter(req.adminUser.toLowerCase(), totpResult.counter);
         const persistedToEnv = updateEnvKey('ADMIN_TOTP_SECRET', pending.secret);
-        process.env.ADMIN_TOTP_SECRET = pending.secret;
+        if (persistedToEnv) {
+            process.env.ADMIN_TOTP_SECRET = pending.secret;
+            await deleteSecurityKv('auth:admin_totp_secret');
+        } else {
+            await setSecurityKvStrict(
+                'auth:admin_totp_secret',
+                {
+                    value: encryptTextWithKey(pending.secret, KEY_AUTH),
+                    baseEnvFp: fingerprintSecret(process.env.ADMIN_TOTP_SECRET || '')
+                },
+                null
+            );
+        }
         pendingTotpSecrets.delete(req.adminSession.jti);
+        await deleteSecurityKv(`totp_pending:${req.adminSession.jti}`);
 
         writeLog('INFO', `TOTP 2FA enabled by ${req.adminUser} from IP ${req.ip}`, { action: 'TOTP_ENABLED', actor: req.adminUser });
         res.json({
             success: true,
             enabled: true,
-            persistedToEnv,
+            persistedToEnv: true,
             message: persistedToEnv
                 ? 'Autentikasi 2FA (TOTP) berhasil diaktifkan dan disimpan ke server.'
-                : 'Autentikasi 2FA aktif di runtime ini. Simpan ADMIN_TOTP_SECRET di environment hosting agar permanen.'
+                : 'Autentikasi 2FA (TOTP) berhasil diaktifkan dan disimpan terenkripsi ke basis data.'
         });
     } catch (err) {
         writeLog('ERROR', `Error in POST /api/admin/totp/enable: ${err.message}`);
@@ -1919,7 +2008,8 @@ app.post('/api/admin/totp/enable', authenticateAdmin, async (req, res) => {
 
 app.post('/api/admin/totp/disable', authenticateAdmin, async (req, res) => {
     try {
-        if (!process.env.ADMIN_TOTP_SECRET) {
+        const activeTotp = await getActiveTotpSecret();
+        if (!activeTotp) {
             return res.status(400).json({ success: false, message: '2FA saat ini tidak aktif' });
         }
         const { currentPassword, totpCode } = req.body || {};
@@ -1933,7 +2023,7 @@ app.post('/api/admin/totp/disable', authenticateAdmin, async (req, res) => {
             return res.status(401).json({ success: false, message: 'Password admin saat ini salah' });
         }
 
-        const totpResult = verifyTotp(process.env.ADMIN_TOTP_SECRET, String(totpCode).trim());
+        const totpResult = verifyTotp(activeTotp, String(totpCode).trim());
         const replayKey = req.adminUser.toLowerCase();
         const lastCounter = await getLastTotpCounter(replayKey);
         if (!totpResult.valid || totpResult.counter <= lastCounter) {
@@ -1941,8 +2031,20 @@ app.post('/api/admin/totp/disable', authenticateAdmin, async (req, res) => {
         }
 
         await setLastTotpCounter(replayKey, totpResult.counter);
-        updateEnvKey('ADMIN_TOTP_SECRET', null);
-        delete process.env.ADMIN_TOTP_SECRET;
+        const persistedToEnv = updateEnvKey('ADMIN_TOTP_SECRET', null);
+        if (persistedToEnv) {
+            delete process.env.ADMIN_TOTP_SECRET;
+            await deleteSecurityKv('auth:admin_totp_secret');
+        } else {
+            await setSecurityKvStrict(
+                'auth:admin_totp_secret',
+                {
+                    disabled: true,
+                    baseEnvFp: fingerprintSecret(process.env.ADMIN_TOTP_SECRET || '')
+                },
+                null
+            );
+        }
 
         writeLog('WARN', `TOTP 2FA disabled by ${req.adminUser} from IP ${req.ip}`, { action: 'TOTP_DISABLED', actor: req.adminUser });
         res.json({
